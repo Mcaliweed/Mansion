@@ -1,0 +1,1040 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Luxury Mansion | Exclusive Estate</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            overflow-x: hidden;
+            background-color: #0a0a0a;
+            color: #fff;
+        }
+
+        /* Login Page Styles */
+        .login-page {
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), 
+                        url('https://images.unsplash.com/photo-1613977257363-707ba9348227?ixlib=rb-4.0.3&auto=format&fit=crop&w=1950&q=80');
+            background-size: cover;
+            background-position: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .stars-container {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+        }
+
+        .star {
+            position: absolute;
+            width: 3px;
+            height: 3px;
+            background-color: #ffd700;
+            border-radius: 50%;
+            box-shadow: 0 0 10px 2px #ffd700;
+            animation: fall linear infinite;
+        }
+
+        @keyframes fall {
+            to {
+                transform: translateY(100vh);
+            }
+        }
+
+        .login-box {
+            width: 400px;
+            padding: 40px;
+            background: rgba(20, 20, 20, 0.8);
+            border-radius: 15px;
+            box-shadow: 0 15px 35px rgba(255, 215, 0, 0.3);
+            position: relative;
+            overflow: hidden;
+            z-index: 10;
+        }
+
+        .login-box::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, transparent, transparent, #ffd700, #ffed4e, #ffd700, transparent, transparent);
+            animation: rotate 4s linear infinite;
+            z-index: -1;
+        }
+
+        .login-box::after {
+            content: '';
+            position: absolute;
+            inset: 4px;
+            background: rgba(20, 20, 20, 0.9);
+            border-radius: 12px;
+            z-index: -1;
+        }
+
+        @keyframes rotate {
+            0% {
+                transform: rotate(0deg);
+            }
+            100% {
+                transform: rotate(360deg);
+            }
+        }
+
+        .login-title {
+            text-align: center;
+            margin-bottom: 30px;
+            color: #ffd700;
+            font-size: 28px;
+            font-weight: 600;
+            letter-spacing: 1px;
+        }
+
+        .input-group {
+            margin-bottom: 25px;
+            position: relative;
+        }
+
+        .input-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: #ffd700;
+            font-size: 14px;
+        }
+
+        .input-group input {
+            width: 100%;
+            padding: 12px 15px;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 215, 0, 0.5);
+            border-radius: 8px;
+            color: #fff;
+            font-size: 16px;
+            transition: all 0.3s ease;
+        }
+
+        .input-group input:focus {
+            outline: none;
+            border-color: #ffd700;
+            box-shadow: 0 0 10px rgba(255, 215, 0, 0.5);
+        }
+
+        .login-btn {
+            width: 100%;
+            padding: 12px;
+            background: linear-gradient(45deg, #ffd700, #ffed4e);
+            border: none;
+            border-radius: 8px;
+            color: #000;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 10px;
+        }
+
+        .login-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(255, 215, 0, 0.4);
+        }
+
+        .welcome-text {
+            text-align: center;
+            margin-top: 20px;
+            font-size: 18px;
+            color: #ffd700;
+            opacity: 0;
+            transition: opacity 0.5s ease;
+        }
+
+        .justoarts {
+            font-size: 36px;
+            font-style: italic;
+            font-weight: bold;
+            text-align: center;
+            margin: 30px 0;
+            animation: colorChange 2s infinite, shake 0.5s 3;
+            display: none;
+        }
+
+        @keyframes colorChange {
+            0% { color: #ffd700; text-shadow: 0 0 10px #ffd700; }
+            25% { color: #ff6b6b; text-shadow: 0 0 10px #ff6b6b; }
+            50% { color: #4ecdc4; text-shadow: 0 0 10px #4ecdc4; }
+            75% { color: #45b7d1; text-shadow: 0 0 10px #45b7d1; }
+            100% { color: #ffd700; text-shadow: 0 0 10px #ffd700; }
+        }
+
+        @keyframes shake {
+            0% { transform: translateX(0); }
+            25% { transform: translateX(-10px); }
+            50% { transform: translateX(10px); }
+            75% { transform: translateX(-10px); }
+            100% { transform: translateX(0); }
+        }
+
+        /* Main Website Styles */
+        .main-website {
+            display: none;
+            min-height: 100vh;
+            background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), 
+                        url('https://images.unsplash.com/photo-1564013799919-ab600027ffc6?ixlib=rb-4.0.3&auto=format&fit=crop&w=1950&q=80');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+
+        .header {
+            padding: 20px 50px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(10, 10, 10, 0.8);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.5);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: 700;
+            color: #ffd700;
+            text-shadow: 0 0 10px rgba(255, 215, 0, 0.5);
+        }
+
+        .nav {
+            display: flex;
+            gap: 30px;
+        }
+
+        .nav-item {
+            color: #fff;
+            text-decoration: none;
+            font-size: 18px;
+            font-weight: 500;
+            padding: 8px 15px;
+            border-radius: 5px;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .nav-item::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 215, 0, 0.4), transparent);
+            transition: left 0.5s;
+        }
+
+        .nav-item:hover::before {
+            left: 100%;
+        }
+
+        .nav-item:hover {
+            color: #ffd700;
+            transform: scale(1.1);
+            text-shadow: 0 0 10px rgba(255, 215, 0, 0.7);
+        }
+
+        .hero {
+            height: 80vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 0 20px;
+        }
+
+        .hero h1 {
+            font-size: 60px;
+            margin-bottom: 20px;
+            color: #ffd700;
+            text-shadow: 0 0 20px rgba(255, 215, 0, 0.7);
+        }
+
+        .hero p {
+            font-size: 22px;
+            max-width: 700px;
+            margin-bottom: 30px;
+            line-height: 1.6;
+        }
+
+        .section {
+            padding: 80px 50px;
+        }
+
+        .section-title {
+            font-size: 36px;
+            margin-bottom: 40px;
+            text-align: center;
+            color: #ffd700;
+            text-shadow: 0 0 10px rgba(255, 215, 0, 0.5);
+        }
+
+        .rooms-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .room-card {
+            background: rgba(30, 30, 30, 0.8);
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+            transition: transform 0.3s ease;
+        }
+
+        .room-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .room-img {
+            height: 200px;
+            background-size: cover;
+            background-position: center;
+        }
+
+        .room-content {
+            padding: 20px;
+        }
+
+        .room-title {
+            font-size: 22px;
+            margin-bottom: 10px;
+            color: #ffd700;
+        }
+
+        .book-btn {
+            background: linear-gradient(45deg, #ffd700, #ffed4e);
+            color: #000;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 15px;
+        }
+
+        .book-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(255, 215, 0, 0.4);
+        }
+
+        /* Booking Modal */
+        .booking-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .booking-form {
+            background: rgba(30, 30, 30, 0.95);
+            padding: 30px;
+            border-radius: 15px;
+            width: 90%;
+            max-width: 500px;
+            box-shadow: 0 10px 30px rgba(255, 215, 0, 0.3);
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: #ffd700;
+        }
+
+        .form-group input, .form-group select {
+            width: 100%;
+            padding: 12px;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 215, 0, 0.5);
+            border-radius: 8px;
+            color: #fff;
+        }
+
+        .payment-options {
+            display: flex;
+            gap: 15px;
+            margin: 20px 0;
+        }
+
+        .payment-option {
+            flex: 1;
+            padding: 15px;
+            background: rgba(255, 255, 255, 0.1);
+            border: 2px solid transparent;
+            border-radius: 8px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .payment-option.selected {
+            border-color: #ffd700;
+            background: rgba(255, 215, 0, 0.1);
+        }
+
+        .payment-icon {
+            font-size: 24px;
+            margin-bottom: 10px;
+        }
+
+        .mpesa-form, .paypal-form {
+            display: none;
+            margin-top: 20px;
+        }
+
+        .contact-section {
+            background: rgba(20, 20, 20, 0.9);
+            border-radius: 15px;
+            padding: 40px;
+            max-width: 800px;
+            margin: 0 auto;
+            box-shadow: 0 10px 30px rgba(255, 215, 0, 0.2);
+        }
+
+        .contact-info {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 25px;
+        }
+
+        .contact-name {
+            font-size: 32px;
+            color: #ffd700;
+            margin-bottom: 10px;
+            text-shadow: 0 0 10px rgba(255, 215, 0, 0.5);
+        }
+
+        .contact-phone {
+            font-size: 28px;
+            color: #fff;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 15px 30px;
+            background: rgba(255, 215, 0, 0.1);
+            border-radius: 10px;
+            transition: all 0.3s ease;
+        }
+
+        .contact-phone:hover {
+            background: rgba(255, 215, 0, 0.2);
+            transform: scale(1.05);
+        }
+
+        .contact-actions {
+            display: flex;
+            gap: 20px;
+            margin-top: 10px;
+        }
+
+        .contact-btn {
+            padding: 12px 25px;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .call-btn {
+            background: #4CAF50;
+            color: white;
+        }
+
+        .sms-btn {
+            background: #2196F3;
+            color: white;
+        }
+
+        .whatsapp-btn {
+            background: #25D366;
+            color: white;
+        }
+
+        .contact-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        .location-map {
+            height: 400px;
+            background: rgba(30, 30, 30, 0.8);
+            border-radius: 15px;
+            overflow: hidden;
+            margin-top: 30px;
+        }
+
+        .footer {
+            padding: 30px;
+            text-align: center;
+            background: rgba(10, 10, 10, 0.9);
+            margin-top: 50px;
+        }
+
+        /* Booking Success */
+        .booking-success {
+            display: none;
+            text-align: center;
+            padding: 30px;
+            background: rgba(30, 30, 30, 0.9);
+            border-radius: 15px;
+            margin: 20px auto;
+            max-width: 500px;
+        }
+
+        .success-icon {
+            font-size: 60px;
+            color: #4CAF50;
+            margin-bottom: 20px;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .header {
+                padding: 15px 20px;
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            .nav {
+                gap: 15px;
+            }
+            
+            .hero h1 {
+                font-size: 40px;
+            }
+            
+            .section {
+                padding: 50px 20px;
+            }
+            
+            .contact-section {
+                padding: 25px;
+            }
+            
+            .contact-phone {
+                font-size: 22px;
+            }
+            
+            .payment-options {
+                flex-direction: column;
+            }
+            
+            .contact-actions {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Login Page -->
+    <div class="login-page" id="loginPage">
+        <div class="stars-container" id="starsContainer"></div>
+        <div class="login-box">
+            <h2 class="login-title">Luxury Mansion Access</h2>
+            <div class="input-group">
+                <label for="username">Username</label>
+                <input type="text" id="username" placeholder="Enter your username">
+            </div>
+            <div class="input-group">
+                <label for="password">Password</label>
+                <input type="password" id="password" placeholder="Enter your password">
+            </div>
+            <div class="input-group">
+                <label for="verification">Verification Code</label>
+                <input type="text" id="verification" placeholder="Enter verification code">
+            </div>
+            <button class="login-btn" id="loginBtn">Access Estate</button>
+            <div class="welcome-text" id="welcomeText">Welcome to the Luxury Mansion</div>
+            <div class="justoarts" id="justoarts">JUSTOARTS</div>
+        </div>
+    </div>
+
+    <!-- Main Website -->
+    <div class="main-website" id="mainWebsite">
+        <header class="header">
+            <div class="logo">Luxury Mansion</div>
+            <nav class="nav">
+                <a href="#home" class="nav-item">Home</a>
+                <a href="#about" class="nav-item">About</a>
+                <a href="#rooms" class="nav-item">Rooms</a>
+                <a href="#location" class="nav-item">Location</a>
+                <a href="#contacts" class="nav-item">Contacts</a>
+            </nav>
+        </header>
+
+        <section class="hero" id="home">
+            <h1>Experience Ultimate Luxury</h1>
+            <p>Welcome to our exclusive mansion estate, where elegance meets comfort in every detail. Discover the perfect blend of modern amenities and timeless architecture.</p>
+            <button class="book-btn" onclick="showBookingModal()">Book Your Stay Now</button>
+        </section>
+
+        <section class="section" id="about">
+            <h2 class="section-title">About Our Mansion</h2>
+            <p style="text-align: center; max-width: 900px; margin: 0 auto; font-size: 18px; line-height: 1.7;">
+                Nestled in a prestigious location, our luxury mansion offers an unparalleled living experience. 
+                With exquisite attention to detail and premium finishes throughout, this property represents 
+                the pinnacle of sophisticated living. From the grand entrance to the meticulously landscaped gardens, 
+                every aspect has been designed to provide the ultimate in comfort and style.
+            </p>
+        </section>
+
+        <section class="section" id="rooms">
+            <h2 class="section-title">Exquisite Rooms</h2>
+            <div class="rooms-grid">
+                <div class="room-card">
+                    <div class="room-img" style="background-image: url('https://images.unsplash.com/photo-1586023492125-27b2c045efd7?ixlib=rb-4.0.3&auto=format&fit=crop&w=1950&q=80');"></div>
+                    <div class="room-content">
+                        <h3 class="room-title">Master Suite</h3>
+                        <p>Spacious bedroom with panoramic views, walk-in closet, and luxury en-suite bathroom.</p>
+                        <p><strong>$350 per night</strong></p>
+                        <button class="book-btn" onclick="bookRoom('Master Suite', 350)">Book Now</button>
+                    </div>
+                </div>
+                <div class="room-card">
+                    <div class="room-img" style="background-image: url('https://images.unsplash.com/photo-1616594039964-ae9021a400a0?ixlib=rb-4.0.3&auto=format&fit=crop&w=1950&q=80');"></div>
+                    <div class="room-content">
+                        <h3 class="room-title">Executive Study</h3>
+                        <p>Elegant home office with custom woodwork, fireplace, and built-in shelving.</p>
+                        <p><strong>$200 per night</strong></p>
+                        <button class="book-btn" onclick="bookRoom('Executive Study', 200)">Book Now</button>
+                    </div>
+                </div>
+                <div class="room-card">
+                    <div class="room-img" style="background-image: url('https://images.unsplash.com/photo-1555041469-a586c61ea9bc?ixlib=rb-4.0.3&auto=format&fit=crop&w=1950&q=80');"></div>
+                    <div class="room-content">
+                        <h3 class="room-title">Presidential Suite</h3>
+                        <p>Grand suite with separate living area, dining room, and premium amenities.</p>
+                        <p><strong>$500 per night</strong></p>
+                        <button class="book-btn" onclick="bookRoom('Presidential Suite', 500)">Book Now</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section" id="location">
+            <h2 class="section-title">Prime Location</h2>
+            <p style="text-align: center; max-width: 900px; margin: 0 auto 30px; font-size: 18px; line-height: 1.7;">
+                Situated in the most exclusive neighborhood, our mansion offers both privacy and convenience. 
+                Enjoy easy access to premium shopping, fine dining, and recreational facilities while being 
+                surrounded by natural beauty and security.
+            </p>
+            <div class="location-map">
+                <!-- In a real implementation, you would embed a map here -->
+                <div style="height: 100%; display: flex; justify-content: center; align-items: center; background: #1a1a1a; color: #ffd700; font-size: 20px;">
+                    Interactive Map Location
+                </div>
+            </div>
+        </section>
+
+        <section class="section" id="contacts">
+            <h2 class="section-title">Contact Us</h2>
+            <div class="contact-section">
+                <div class="contact-info">
+                    <h3 class="contact-name">JUSTUS MUKONZI</h3>
+                    <div class="contact-phone">
+                        <i class="fas fa-phone"></i>
+                        0791596826
+                    </div>
+                    <div class="contact-actions">
+                        <button class="contact-btn call-btn" onclick="callNumber()">
+                            <i class="fas fa-phone"></i> Call
+                        </button>
+                        <button class="contact-btn sms-btn" onclick="smsNumber()">
+                            <i class="fas fa-sms"></i> SMS
+                        </button>
+                        <button class="contact-btn whatsapp-btn" onclick="whatsappNumber()">
+                            <i class="fab fa-whatsapp"></i> WhatsApp
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <footer class="footer">
+            <p>&copy; 2023 Luxury Mansion Estate. All rights reserved.</p>
+        </footer>
+    </div>
+
+    <!-- Booking Modal -->
+    <div class="booking-modal" id="bookingModal">
+        <div class="booking-form">
+            <h2 style="color: #ffd700; text-align: center; margin-bottom: 20px;">Book Your Stay</h2>
+            <form id="bookingForm">
+                <div class="form-group">
+                    <label for="guestName">Full Name</label>
+                    <input type="text" id="guestName" required>
+                </div>
+                <div class="form-group">
+                    <label for="guestEmail">Email</label>
+                    <input type="email" id="guestEmail" required>
+                </div>
+                <div class="form-group">
+                    <label for="guestPhone">Phone Number</label>
+                    <input type="tel" id="guestPhone" required>
+                </div>
+                <div class="form-group">
+                    <label for="checkIn">Check-in Date</label>
+                    <input type="date" id="checkIn" required>
+                </div>
+                <div class="form-group">
+                    <label for="checkOut">Check-out Date</label>
+                    <input type="date" id="checkOut" required>
+                </div>
+                <div class="form-group">
+                    <label for="guests">Number of Guests</label>
+                    <select id="guests" required>
+                        <option value="1">1 Guest</option>
+                        <option value="2">2 Guests</option>
+                        <option value="3">3 Guests</option>
+                        <option value="4">4 Guests</option>
+                    </select>
+                </div>
+                
+                <h3 style="color: #ffd700; margin: 20px 0 10px;">Select Payment Method</h3>
+                <div class="payment-options">
+                    <div class="payment-option" onclick="selectPayment('mpesa')">
+                        <div class="payment-icon" style="color: #00A650;">
+                            <i class="fas fa-mobile-alt"></i>
+                        </div>
+                        <div>M-Pesa</div>
+                    </div>
+                    <div class="payment-option" onclick="selectPayment('paypal')">
+                        <div class="payment-icon" style="color: #0070BA;">
+                            <i class="fab fa-paypal"></i>
+                        </div>
+                        <div>PayPal</div>
+                    </div>
+                </div>
+
+                <!-- M-Pesa Payment Form -->
+                <div class="mpesa-form" id="mpesaForm">
+                    <div class="form-group">
+                        <label for="mpesaNumber">M-Pesa Phone Number</label>
+                        <input type="tel" id="mpesaNumber" placeholder="07XXXXXXXX">
+                    </div>
+                    <button type="button" class="book-btn" style="width: 100%;" onclick="processMpesaPayment()">
+                        Pay with M-Pesa
+                    </button>
+                </div>
+
+                <!-- PayPal Payment Form -->
+                <div class="paypal-form" id="paypalForm">
+                    <div class="form-group">
+                        <label for="paypalEmail">PayPal Email</label>
+                        <input type="email" id="paypalEmail">
+                    </div>
+                    <button type="button" class="book-btn" style="width: 100%;" onclick="processPaypalPayment()">
+                        Pay with PayPal
+                    </button>
+                </div>
+
+                <div style="display: flex; gap: 10px; margin-top: 20px;">
+                    <button type="button" class="book-btn" style="background: #666; flex: 1;" onclick="closeBookingModal()">
+                        Cancel
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Booking Success -->
+    <div class="booking-success" id="bookingSuccess">
+        <div class="success-icon">
+            <i class="fas fa-check-circle"></i>
+        </div>
+        <h2 style="color: #ffd700; margin-bottom: 15px;">Booking Confirmed!</h2>
+        <p id="successMessage">Your room has been successfully booked and payment processed.</p>
+        <button class="book-btn" style="margin-top: 20px;" onclick="closeSuccessMessage()">Continue</button>
+    </div>
+
+    <script>
+        // Backend Simulation - Data Storage
+        let bookings = JSON.parse(localStorage.getItem('mansionBookings')) || [];
+        let selectedRoom = null;
+        let selectedPaymentMethod = null;
+
+        // Create falling stars
+        function createStars() {
+            const starsContainer = document.getElementById('starsContainer');
+            const starCount = 100;
+            
+            for (let i = 0; i < starCount; i++) {
+                const star = document.createElement('div');
+                star.classList.add('star');
+                
+                // Random properties
+                const size = Math.random() * 3 + 1;
+                const left = Math.random() * 100;
+                const animationDuration = Math.random() * 5 + 3;
+                const animationDelay = Math.random() * 5;
+                
+                star.style.width = `${size}px`;
+                star.style.height = `${size}px`;
+                star.style.left = `${left}%`;
+                star.style.animationDuration = `${animationDuration}s`;
+                star.style.animationDelay = `${animationDelay}s`;
+                
+                starsContainer.appendChild(star);
+            }
+        }
+
+        // Login functionality
+        document.getElementById('loginBtn').addEventListener('click', function() {
+            const username = document.getElementById('username').value;
+            const password = document.getElementById('password').value;
+            const verification = document.getElementById('verification').value;
+            
+            // Simple validation
+            if (username && password && verification) {
+                document.getElementById('welcomeText').style.opacity = '1';
+                
+                setTimeout(function() {
+                    document.getElementById('justoarts').style.display = 'block';
+                    
+                    setTimeout(function() {
+                        document.getElementById('loginPage').style.display = 'none';
+                        document.getElementById('mainWebsite').style.display = 'block';
+                    }, 2000);
+                }, 1000);
+            } else {
+                alert('Please fill in all fields');
+            }
+        });
+
+        // Booking functionality
+        function showBookingModal() {
+            document.getElementById('bookingModal').style.display = 'flex';
+            selectedRoom = { name: 'Custom Booking', price: 300 }; // Default room
+        }
+
+        function bookRoom(roomName, roomPrice) {
+            selectedRoom = { name: roomName, price: roomPrice };
+            document.getElementById('bookingModal').style.display = 'flex';
+        }
+
+        function closeBookingModal() {
+            document.getElementById('bookingModal').style.display = 'none';
+            resetPaymentForms();
+        }
+
+        function selectPayment(method) {
+            selectedPaymentMethod = method;
+            
+            // Update UI
+            document.querySelectorAll('.payment-option').forEach(option => {
+                option.classList.remove('selected');
+            });
+            event.currentTarget.classList.add('selected');
+            
+            // Show relevant form
+            document.getElementById('mpesaForm').style.display = 'none';
+            document.getElementById('paypalForm').style.display = 'none';
+            
+            if (method === 'mpesa') {
+                document.getElementById('mpesaForm').style.display = 'block';
+            } else if (method === 'paypal') {
+                document.getElementById('paypalForm').style.display = 'block';
+            }
+        }
+
+        function resetPaymentForms() {
+            selectedPaymentMethod = null;
+            document.querySelectorAll('.payment-option').forEach(option => {
+                option.classList.remove('selected');
+            });
+            document.getElementById('mpesaForm').style.display = 'none';
+            document.getElementById('paypalForm').style.display = 'none';
+            document.getElementById('bookingForm').reset();
+        }
+
+        // Simulate M-Pesa payment
+        function processMpesaPayment() {
+            const name = document.getElementById('guestName').value;
+            const email = document.getElementById('guestEmail').value;
+            const phone = document.getElementById('guestPhone').value;
+            const checkIn = document.getElementById('checkIn').value;
+            const checkOut = document.getElementById('checkOut').value;
+            const guests = document.getElementById('guests').value;
+            const mpesaNumber = document.getElementById('mpesaNumber').value;
+
+            if (!name || !email || !phone || !checkIn || !checkOut || !mpesaNumber) {
+                alert('Please fill in all required fields');
+                return;
+            }
+
+            // Simulate payment processing
+            simulatePaymentProcessing(() => {
+                // Save booking to "database"
+                const booking = {
+                    id: Date.now(),
+                    room: selectedRoom.name,
+                    price: selectedRoom.price,
+                    name: name,
+                    email: email,
+                    phone: phone,
+                    checkIn: checkIn,
+                    checkOut: checkOut,
+                    guests: guests,
+                    paymentMethod: 'M-Pesa',
+                    paymentNumber: mpesaNumber,
+                    status: 'confirmed',
+                    date: new Date().toISOString()
+                };
+                
+                bookings.push(booking);
+                localStorage.setItem('mansionBookings', JSON.stringify(bookings));
+                
+                // Show success message
+                document.getElementById('bookingModal').style.display = 'none';
+                document.getElementById('successMessage').textContent = 
+                    `Your ${selectedRoom.name} has been booked for $${selectedRoom.price} per night. ` +
+                    `M-Pesa payment of $${selectedRoom.price} was successful. Confirmation sent to ${email}.`;
+                document.getElementById('bookingSuccess').style.display = 'block';
+                
+                resetPaymentForms();
+            });
+        }
+
+        // Simulate PayPal payment
+        function processPaypalPayment() {
+            const name = document.getElementById('guestName').value;
+            const email = document.getElementById('guestEmail').value;
+            const phone = document.getElementById('guestPhone').value;
+            const checkIn = document.getElementById('checkIn').value;
+            const checkOut = document.getElementById('checkOut').value;
+            const guests = document.getElementById('guests').value;
+            const paypalEmail = document.getElementById('paypalEmail').value;
+
+            if (!name || !email || !phone || !checkIn || !checkOut || !paypalEmail) {
+                alert('Please fill in all required fields');
+                return;
+            }
+
+            // Simulate payment processing
+            simulatePaymentProcessing(() => {
+                // Save booking to "database"
+                const booking = {
+                    id: Date.now(),
+                    room: selectedRoom.name,
+                    price: selectedRoom.price,
+                    name: name,
+                    email: email,
+                    phone: phone,
+                    checkIn: checkIn,
+                    checkOut: checkOut,
+                    guests: guests,
+                    paymentMethod: 'PayPal',
+                    paymentEmail: paypalEmail,
+                    status: 'confirmed',
+                    date: new Date().toISOString()
+                };
+                
+                bookings.push(booking);
+                localStorage.setItem('mansionBookings', JSON.stringify(bookings));
+                
+                // Show success message
+                document.getElementById('bookingModal').style.display = 'none';
+                document.getElementById('successMessage').textContent = 
+                    `Your ${selectedRoom.name} has been booked for $${selectedRoom.price} per night. ` +
+                    `PayPal payment of $${selectedRoom.price} was successful. Confirmation sent to ${email}.`;
+                document.getElementById('bookingSuccess').style.display = 'block';
+                
+                resetPaymentForms();
+            });
+        }
+
+        function simulatePaymentProcessing(callback) {
+            // Show loading state
+            const buttons = document.querySelectorAll('.book-btn');
+            buttons.forEach(btn => {
+                btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Processing...';
+                btn.disabled = true;
+            });
+            
+            // Simulate API call delay
+            setTimeout(() => {
+                callback();
+                
+                // Reset buttons
+                buttons.forEach(btn => {
+                    btn.innerHTML = btn.getAttribute('data-original-text') || 'Pay Now';
+                    btn.disabled = false;
+                });
+            }, 2000);
+        }
+
+        function closeSuccessMessage() {
+            document.getElementById('bookingSuccess').style.display = 'none';
+        }
+
+        // Contact functionality
+        function callNumber() {
+            window.open('tel:0791596826');
+        }
+
+        function smsNumber() {
+            window.open('sms:0791596826');
+        }
+
+        function whatsappNumber() {
+            window.open('https://wa.me/254791596826');
+        }
+
+        // Store original button text
+        document.addEventListener('DOMContentLoaded', function() {
+            document.querySelectorAll('.book-btn').forEach(btn => {
+                btn.setAttribute('data-original-text', btn.textContent);
+            });
+        });
+
+        // Initialize stars when page loads
+        window.onload = function() {
+            createStars();
+        };
+    </script>
+</body>
+</html>
